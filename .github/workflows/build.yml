@@ -17,13 +17,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
+      - name: Dézipper le projet
+        run: unzip -q MusiqueApp.zip -d projet
       - name: Build debug APK
         run: |
-          F=$(find . -name settings.gradle.kts -not -path "./.git/*" | head -n 1)
+          F=$(find projet -name settings.gradle.kts | head -n 1)
           echo "Projet trouvé : $F"
           cd "$(dirname "$F")"
           gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: musique-apk
-          path: "**/build/outputs/apk/debug/app-debug.apk"
+          path: "projet/**/build/outputs/apk/debug/app-debug.apk"
